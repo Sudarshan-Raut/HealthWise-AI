@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthWise AI — Your AI Health Information Companion</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --blue:#2563EB; --blue-dark:#1D4ED8; --green:#16A34A; --green-light:#DCFCE7;
+  --blue-light:#DBEAFE; --bg:#FFFFFF; --surface:#F8FAFC; --border:#E2E8F0;
+  --text:#0F172A; --muted:#64748B; --red:#DC2626; --red-light:#FEE2E2;
+  --amber:#D97706; --amber-light:#FEF3C7; --radius:16px; --radius-sm:10px;
+  --shadow: 0 1px 3px rgba(15,23,42,0.08), 0 1px 2px rgba(15,23,42,0.04);
+  --shadow-md: 0 4px 16px rgba(15,23,42,0.08);
+  --font-scale: 1;
+}
+[data-theme="dark"]{
+  --bg:#0B1220; --surface:#131B2C; --border:#243046; --text:#E7EDF7; --muted:#93A2BC;
+  --blue-light:#1B2C4E; --green-light:#123A24; --red-light:#3B1620; --amber-light:#3A2A0E;
+}
+*{box-sizing:border-box;}
+html{font-size:calc(16px * var(--font-scale));}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.5;transition:background .2s,color .2s;}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;margin:0;}
+a{color:var(--blue);text-decoration:none;}
+button{font-family:'Inter',sans-serif;cursor:pointer;}
+.container{max-width:1200px;margin:0 auto;padding:0 20px;}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+
+/* NAV */
+.navbar{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1200px;margin:0 auto;}
+.logo{display:flex;align-items:center;gap:8px;font-family:'Sora',sans-serif;font-weight:800;font-size:20px;}
+.logo-badge{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--green));display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;}
+.nav-links{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+.nav-links a{padding:8px 12px;border-radius:8px;color:var(--muted);font-weight:500;font-size:14px;white-space:nowrap;}
+.nav-links a:hover, .nav-links a.active{background:var(--blue-light);color:var(--blue);}
+.nav-right{display:flex;align-items:center;gap:8px;}
+.icon-btn{background:var(--surface);border:1px solid var(--border);width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--text);}
+.icon-btn:hover{border-color:var(--blue);}
+.btn{border:none;border-radius:10px;padding:9px 16px;font-weight:600;font-size:14px;}
+.btn-primary{background:var(--blue);color:#fff;}
+.btn-primary:hover{background:var(--blue-dark);}
+.btn-outline{background:none;border:1px solid var(--border);color:var(--text);}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue);}
+.hamburger{display:none;}
+select.lang-select{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--text);}
+
+/* DISCLAIMER */
+.disclaimer-bar{background:var(--amber-light);border-bottom:1px solid var(--border);padding:9px 20px;text-align:center;font-size:13px;color:#92400E;}
+[data-theme="dark"] .disclaimer-bar{color:#FBBF24;}
+.disclaimer-bar strong{font-weight:700;}
+
+/* HERO */
+.hero{position:relative;padding:64px 20px 56px;text-align:center;overflow:hidden;background:linear-gradient(180deg,var(--blue-light) 0%, var(--bg) 100%);}
+[data-theme="dark"] .hero{background:linear-gradient(180deg,#101B32 0%, var(--bg) 100%);}
+.hero h1{font-size:44px;font-weight:800;max-width:780px;margin:0 auto 16px;line-height:1.15;}
+.hero p{font-size:17px;color:var(--muted);max-width:600px;margin:0 auto 28px;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-lg{padding:13px 24px;font-size:15px;border-radius:12px;}
+.float-icon{position:absolute;font-size:28px;opacity:0.35;animation:float 6s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+@media (prefers-reduced-motion:reduce){.float-icon{animation:none;}}
+
+/* SECTION HEADERS */
+.section-pad{padding:48px 20px;}
+.section-title{font-size:26px;font-weight:800;text-align:center;margin-bottom:8px;}
+.section-sub{text-align:center;color:var(--muted);margin-bottom:32px;font-size:14.5px;}
+
+/* CARDS GRID */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;cursor:pointer;transition:transform .15s, box-shadow .15s, border-color .15s;text-align:left;}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--blue);}
+.card .emoji{font-size:30px;margin-bottom:10px;display:block;}
+.card h3{font-size:16px;margin-bottom:4px;}
+.card p{font-size:13px;color:var(--muted);margin:0;}
+
+/* PANEL / VIEW LAYOUT */
+.view-header{margin-bottom:22px;}
+.view-header h2{font-size:24px;margin-bottom:6px;}
+.view-header p{color:var(--muted);font-size:14px;margin:0;}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;}
+
+/* CHAT */
+.chat-box{display:flex;flex-direction:column;gap:14px;min-height:180px;max-height:480px;overflow-y:auto;padding:6px 2px 10px;}
+.msg{max-width:85%;padding:12px 16px;border-radius:14px;font-size:14.5px;}
+.msg.user{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px;}
+.msg.ai{align-self:flex-start;background:var(--bg);border:1px solid var(--border);border-bottom-left-radius:4px;width:100%;max-width:100%;}
+.ai-tag{font-size:10.5px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;}
+.chat-input-row{display:flex;gap:8px;margin-top:14px;align-items:flex-end;}
+.chat-input-row textarea{flex:1;border:1px solid var(--border);border-radius:12px;padding:11px 14px;font-family:'Inter',sans-serif;font-size:14.5px;resize:none;max-height:120px;background:var(--bg);color:var(--text);}
+.chat-input-row textarea:focus{border-color:var(--blue);outline:none;}
+.round-btn{width:44px;height:44px;border-radius:12px;border:none;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.send-btn{background:var(--blue);color:#fff;}
+.send-btn:disabled{opacity:0.45;}
+.mic-btn{background:var(--green-light);color:var(--green);border:1px solid var(--border);}
+.mic-btn.listening{background:var(--red-light);color:var(--red);animation:pulseMic 1s infinite;}
+@keyframes pulseMic{50%{opacity:0.55;}}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.qchip{background:var(--bg);border:1px solid var(--border);padding:7px 13px;border-radius:100px;font-size:13px;color:var(--muted);}
+.qchip:hover{border-color:var(--blue);color:var(--blue);}
+
+/* AI RESULT SECTIONS */
+.ai-section{margin-top:12px;}
+.ai-section h4{font-size:12px;text-transform:uppercase;letter-spacing:0.5px;color:var(--blue);margin-bottom:6px;font-weight:700;}
+.ai-section h4.warn{color:var(--red);}
+.ai-section ul{margin:0;padding-left:18px;}
+.ai-section li{margin-bottom:4px;font-size:14px;}
+.source-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
+.source-tag{font-size:11.5px;background:var(--green-light);color:var(--green);padding:3px 9px;border-radius:100px;font-weight:600;}
+.mini-disclaimer{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);font-size:11.5px;color:var(--muted);}
+
+/* FORMS */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-grid.single{grid-template-columns:1fr;}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:var(--muted);}
+input[type=text], input[type=number], select.form-select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;}
+input:focus, select.form-select:focus{border-color:var(--blue);outline:none;}
+.checkbox-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:16px;}
+.check-item{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13.5px;}
+.check-item input{width:16px;height:16px;}
+
+/* RESULT CARD (symptom checker) */
+.severity-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:100px;font-weight:700;font-size:14px;margin-bottom:14px;}
+.sev-selfcare{background:var(--green-light);color:var(--green);}
+.sev-monitor{background:var(--amber-light);color:var(--amber);}
+.sev-doctor{background:#FFE4E0;color:#C2410C;}
+[data-theme="dark"] .sev-doctor{background:#3A1E12;color:#FB923C;}
+.sev-emergency{background:var(--red-light);color:var(--red);}
+
+/* EMERGENCY */
+.emergency-hero{background:linear-gradient(135deg,#FEE2E2,#FFF1F0);border:1px solid #FCA5A5;border-radius:var(--radius);padding:32px;text-align:center;margin-bottom:24px;}
+[data-theme="dark"] .emergency-hero{background:linear-gradient(135deg,#3B1620,#2A1015);border-color:#7F1D1D;}
+.big-emergency-btn{background:var(--red);color:#fff;border:none;padding:16px 30px;border-radius:14px;font-size:17px;font-weight:800;box-shadow:0 6px 20px rgba(220,38,38,0.35);}
+.emg-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:20px;}
+.emg-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;font-size:13.5px;}
+.emg-item strong{display:block;margin-bottom:4px;color:var(--red);}
+.emg-numbers{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:center;}
+.emg-num{background:var(--bg);border:1px solid var(--border);padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;}
+
+/* BMI */
+.bmi-result{text-align:center;padding:24px;background:var(--bg);border-radius:12px;border:1px solid var(--border);margin-top:16px;}
+.bmi-num{font-size:42px;font-weight:800;font-family:'Sora',sans-serif;}
+.bmi-cat{font-size:14px;font-weight:700;margin-top:4px;}
+
+/* RISK CHECKER */
+.risk-q{margin-bottom:16px;}
+.risk-q p{font-weight:600;font-size:14px;margin-bottom:8px;}
+.risk-opts{display:flex;gap:10px;}
+.risk-opt{padding:8px 16px;border:1px solid var(--border);border-radius:10px;background:var(--bg);font-size:13.5px;}
+.risk-opt.selected{background:var(--blue);color:#fff;border-color:var(--blue);}
+.risk-gauge-wrap{text-align:center;padding:20px;}
+.risk-level{font-size:24px;font-weight:800;font-family:'Sora',sans-serif;}
+
+/* PROFILE / HISTORY */
+.history-item{padding:12px 14px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:var(--bg);cursor:pointer;font-size:13.5px;}
+.history-item:hover{border-color:var(--blue);}
+.history-item .h-date{font-size:11px;color:var(--muted);}
+
+/* NEWS */
+.news-card{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--bg);margin-bottom:12px;}
+.news-card h4{font-size:14.5px;margin-bottom:6px;}
+.news-card p{font-size:13px;color:var(--muted);margin:0;}
+.news-tag{display:inline-block;font-size:10.5px;font-weight:700;color:var(--blue);background:var(--blue-light);padding:2px 8px;border-radius:100px;margin-bottom:8px;}
+
+/* FOOTER */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:40px 20px 24px;margin-top:20px;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;max-width:1200px;margin:0 auto;}
+.footer-grid h4{font-size:13px;margin-bottom:10px;}
+.footer-grid a{display:block;font-size:13px;color:var(--muted);margin-bottom:7px;}
+.footer-bottom{text-align:center;font-size:12px;color:var(--muted);margin-top:24px;padding-top:20px;border-top:1px solid var(--border);}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.5);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;}
+.modal{background:var(--bg);border-radius:16px;padding:26px;max-width:440px;width:100%;}
+.modal h3{margin-bottom:10px;}
+.modal p{font-size:13.5px;color:var(--muted);margin-bottom:18px;}
+
+.error-note{color:var(--red);font-size:13px;padding:10px 14px;border:1px solid #FCA5A5;background:var(--red-light);border-radius:10px;}
+.fallback-note{color:var(--amber);font-size:13px;padding:10px 14px;border:1px solid #FCD34D;background:var(--amber-light);border-radius:10px;}
+[data-theme="dark"] .fallback-note{border-color:#B45309;}
+.loading-dots span{animation:blink 1.2s infinite;}
+.loading-dots span:nth-child(2){animation-delay:0.2s;}
+.loading-dots span:nth-child(3){animation-delay:0.4s;}
+@keyframes blink{0%,80%,100%{opacity:0.2;}40%{opacity:1;}}
+
+/* NAV OVERLAY (mobile drawer backdrop) */
+.nav-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.45);z-index:59;}
+.nav-overlay.show{display:block;}
+
+/* LOGIN MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.5);z-index:100;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.show{display:flex;}
+.modal-box{background:var(--bg);border-radius:var(--radius);padding:26px;width:100%;max-width:360px;box-shadow:0 20px 50px rgba(0,0,0,0.25);}
+.modal-box h3{font-size:18px;margin-bottom:4px;}
+.modal-box .modal-sub{color:var(--muted);font-size:13px;margin-bottom:18px;}
+.modal-box label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;}
+.modal-box input{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:14px;background:var(--surface);color:var(--text);margin-bottom:16px;}
+.modal-box input:focus{border-color:var(--blue);outline:none;}
+.modal-btn-row{display:flex;gap:10px;justify-content:flex-end;}
+.modal-note{font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.4;}
+
+@media (max-width:860px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .form-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:32px;}
+  .nav-links.drawer-open{
+    display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:min(78vw,300px);
+    background:var(--bg);border-left:1px solid var(--border);padding:70px 20px 20px;z-index:60;
+    box-shadow:-8px 0 30px rgba(0,0,0,0.15);transform:translateX(0);transition:transform .25s ease;
+    gap:2px;overflow-y:auto;
+  }
+  .nav-links.drawer-open a{padding:12px 14px;border-radius:8px;font-size:15px;}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="logo"><span class="logo-badge">✚</span>HealthWise AI</div>
+    <ul class="nav-links" id="navLinks"></ul>
+    <div class="nav-right">
+      <select class="lang-select" id="langSelect" aria-label="Select language">
+        <option value="en">EN</option>
+        <option value="hi">हिं</option>
+        <option value="mr">मरा</option>
+      </select>
+      <button class="icon-btn" id="fontToggle" title="Toggle text size" aria-label="Toggle text size">A</button>
+      <button class="icon-btn" id="darkToggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+      <button class="btn btn-outline" id="loginBtn">Login</button>
+      <button class="hamburger icon-btn" id="hamburgerBtn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+  <div class="disclaimer-bar" id="disclaimerBar"></div>
+</nav>
+
+<div class="nav-overlay" id="navOverlay"></div>
+
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-box">
+    <h3 id="loginModalTitle">Demo Login</h3>
+    <p class="modal-sub">This is a local, session-based demo — no password, no real account.</p>
+    <label for="loginNameInput">Display name</label>
+    <input type="text" id="loginNameInput" placeholder="e.g. Aditi" maxlength="40">
+    <div class="modal-btn-row">
+      <button class="btn btn-outline" id="loginCancelBtn">Cancel</button>
+      <button class="btn btn-primary" id="loginConfirmBtn">Continue</button>
+    </div>
+    <p class="modal-note">Your name is stored only in this browser, so it will still be here after you refresh — nothing is sent anywhere.</p>
+  </div>
+</div>
+
+<div id="app"></div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4 id="fBrand">HealthWise AI</h4>
+      <a href="#emergency" id="fEmergencyNumbers">Emergency Numbers</a>
+      <a href="#about" id="fAbout">About</a>
+    </div>
+    <div>
+      <h4 id="fLegal">Legal</h4>
+      <a href="#" id="fDisclaimerLink" onclick="return false;">Disclaimer</a>
+      <a href="#" id="fPrivacy" onclick="return false;">Privacy Policy</a>
+      <a href="#" id="fTerms" onclick="return false;">Terms of Use</a>
+    </div>
+    <div>
+      <h4 id="fContact">Contact</h4>
+      <a href="#" onclick="return false;">support@healthwise.ai</a>
+    </div>
+    <div>
+      <h4 id="fEmergencyIndia">Emergency (India)</h4>
+      <a href="#" id="fAmbulance" onclick="return false;">Ambulance: 108</a>
+      <a href="#" id="fEmergency112" onclick="return false;">Emergency: 112</a>
+      <a href="#" id="fMentalHealthLine" onclick="return false;">Mental Health (KIRAN): 1800-599-0019</a>
+    </div>
+  </div>
+  <div class="footer-bottom" id="fCopyright">© 2026 HealthWise AI · AI-generated educational content · Always consult a licensed healthcare professional.</div>
+</footer>
+
+<script>
+/* =========================== STATE =========================== */
+const NAV = [
+  {id:'home', label:'Home'},
+  {id:'assistant', label:'AI Assistant'},
+  {id:'symptom-checker', label:'Symptom Checker'},
+  {id:'prevention', label:'Prevention'},
+  {id:'library', label:'Health Library'},
+  {id:'emergency', label:'Emergency'},
+  {id:'about', label:'About'}
+];
+
+const STORAGE_KEY = 'healthwiseAiState_v1';
+
+const defaultState = {
+  theme: 'light',
+  fontScale: 1,
+  lang: 'en',
+  profile: {name:'', age:'', gender:'', height:'', weight:'', interests:''},
+  loggedIn: false,
+  history: [], // {id, view, title, date, transcript}
+  symptomsSelected: [],
+  riskAnswers: {}
+};
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return {...defaultState};
+    const saved = JSON.parse(raw);
+    return {...defaultState, ...saved};
+  }catch(e){ return {...defaultState}; }
+}
+
+const state = loadState();
+state.symptomsSelected = new Set(state.symptomsSelected||[]);
+
+function persistState(){
+  try{
+    const toSave = {
+      theme: state.theme,
+      fontScale: state.fontScale,
+      lang: state.lang,
+      profile: state.profile,
+      loggedIn: state.loggedIn,
+      history: state.history,
+      symptomsSelected: Array.from(state.symptomsSelected),
+      riskAnswers: state.riskAnswers
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+  }catch(e){ /* storage unavailable — demo still works, just won't persist */ }
+}
+
+const LANG_NAME = {en:'English', hi:'Hindi', mr:'Marathi'};
+
+const I18N = {
+  en: {
+    nav_home:'Home', nav_assistant:'AI Assistant', nav_symptom:'Symptom Checker', nav_prevention:'Prevention',
+    nav_library:'Health Library', nav_emergency:'Emergency', nav_about:'About',
+    login:'Login',
+    hero_title:'AI-Powered Health Information Assistant',
+    hero_sub:'Understand symptoms, learn preventive care, and get reliable AI-generated health information.',
+    hero_ask:'Ask AI', hero_explore:'Explore Diseases',
+    dash_title:'Main Dashboard', dash_sub:'Jump into any health topic — each opens a live AI conversation.',
+    disclaimer:'<strong>Educational only:</strong> This AI provides general health information. It is NOT a substitute for professional medical advice, diagnosis, or treatment.',
+    f_brand:'HealthWise AI', f_emergencyNumbers:'Emergency Numbers', f_about:'About',
+    f_legal:'Legal', f_disclaimerLink:'Disclaimer', f_privacy:'Privacy Policy', f_terms:'Terms of Use',
+    f_contact:'Contact', f_emergencyIndia:'Emergency (India)',
+    f_ambulance:'Ambulance: 108', f_emergency112:'Emergency: 112', f_mentalHealthLine:'Mental Health (KIRAN): 1800-599-0019',
+    f_copyright:'© 2026 HealthWise AI · AI-generated educational content · Always consult a licensed healthcare professional.',
+    cards:[
+      {title:'Check Symptoms', desc:'Describe or select symptoms'},
+      {title:'Medicine Information', desc:'Uses, dosage, warnings'},
+      {title:'Healthy Lifestyle', desc:'Diet, exercise, sleep'},
+      {title:'Mental Health', desc:'Stress, anxiety, support'},
+      {title:'Heart Health', desc:'Cholesterol, BP, fitness'},
+      {title:'Diabetes', desc:'Causes, diet, management'},
+      {title:'Bones & Joints', desc:'Strength, arthritis, care'},
+      {title:'Child Health', desc:'Growth, vaccination, fever'},
+      {title:'Senior Care', desc:'Aging well, mobility, meds'},
+      {title:'Medicine Interactions', desc:'Check drug combinations'}
+    ]
+  },
+  hi: {
+    nav_home:'होम', nav_assistant:'एआई सहायक', nav_symptom:'लक्षण जांचकर्ता', nav_prevention:'रोकथाम',
+    nav_library:'स्वास्थ्य लाइब्रेरी', nav_emergency:'आपातकाल', nav_about:'हमारे बारे में',
+    login:'लॉगिन',
+    hero_title:'एआई-संचालित स्वास्थ्य जानकारी सहायक',
+    hero_sub:'लक्षणों को समझें, निवारक देखभाल सीखें, और विश्वसनीय एआई-जनित स्वास्थ्य जानकारी प्राप्त करें।',
+    hero_ask:'एआई से पूछें', hero_explore:'रोगों के बारे में जानें',
+    dash_title:'मुख्य डैशबोर्ड', dash_sub:'किसी भी स्वास्थ्य विषय पर जाएं — प्रत्येक एक लाइव एआई बातचीत खोलता है।',
+    disclaimer:'<strong>केवल शैक्षणिक:</strong> यह एआई सामान्य स्वास्थ्य जानकारी प्रदान करता है। यह पेशेवर चिकित्सा सलाह, निदान या उपचार का विकल्प नहीं है।',
+    f_brand:'हेल्थवाइज एआई', f_emergencyNumbers:'आपातकालीन नंबर', f_about:'हमारे बारे में',
+    f_legal:'कानूनी', f_disclaimerLink:'अस्वीकरण', f_privacy:'गोपनीयता नीति', f_terms:'उपयोग की शर्तें',
+    f_contact:'संपर्क', f_emergencyIndia:'आपातकाल (भारत)',
+    f_ambulance:'एम्बुलेंस: 108', f_emergency112:'आपातकाल: 112', f_mentalHealthLine:'मानसिक स्वास्थ्य (किरण): 1800-599-0019',
+    f_copyright:'© 2026 हेल्थवाइज एआई · एआई-जनित शैक्षणिक सामग्री · हमेशा एक लाइसेंस प्राप्त स्वास्थ्य विशेषज्ञ से सलाह लें।',
+    cards:[
+      {title:'लक्षण जांचें', desc:'लक्षण बताएं या चुनें'},
+      {title:'दवा की जानकारी', desc:'उपयोग, खुराक, चेतावनी'},
+      {title:'स्वस्थ जीवनशैली', desc:'आहार, व्यायाम, नींद'},
+      {title:'मानसिक स्वास्थ्य', desc:'तनाव, चिंता, सहायता'},
+      {title:'हृदय स्वास्थ्य', desc:'कोलेस्ट्रॉल, बीपी, फिटनेस'},
+      {title:'मधुमेह', desc:'कारण, आहार, प्रबंधन'},
+      {title:'हड्डियाँ और जोड़', desc:'मजबूती, गठिया, देखभाल'},
+      {title:'बाल स्वास्थ्य', desc:'विकास, टीकाकरण, बुखार'},
+      {title:'वरिष्ठ देखभाल', desc:'स्वस्थ उम्रदराज़ी, गतिशीलता, दवाएं'},
+      {title:'दवाओं की पारस्परिक क्रिया', desc:'दवाओं के संयोजन की जांच करें'}
+    ]
+  },
+  mr: {
+    nav_home:'मुख्यपृष्ठ', nav_assistant:'एआय सहाय्यक', nav_symptom:'लक्षण तपासणी', nav_prevention:'प्रतिबंध',
+    nav_library:'आरोग्य ग्रंथालय', nav_emergency:'आणीबाणी', nav_about:'आमच्याबद्दल',
+    login:'लॉगिन',
+    hero_title:'एआय-चालित आरोग्य माहिती सहाय्यक',
+    hero_sub:'लक्षणे समजून घ्या, प्रतिबंधात्मक काळजी शिका आणि विश्वासार्ह एआय-निर्मित आरोग्य माहिती मिळवा.',
+    hero_ask:'एआयला विचारा', hero_explore:'आजारांची माहिती पहा',
+    dash_title:'मुख्य डॅशबोर्ड', dash_sub:'कोणत्याही आरोग्य विषयावर जा — प्रत्येक एक थेट एआय संभाषण उघडतो.',
+    disclaimer:'<strong>केवळ शैक्षणिक:</strong> हे एआय सामान्य आरोग्य माहिती पुरवते. हे व्यावसायिक वैद्यकीय सल्ला, निदान किंवा उपचारांचा पर्याय नाही.',
+    f_brand:'हेल्थवाइज एआय', f_emergencyNumbers:'आणीबाणी क्रमांक', f_about:'आमच्याबद्दल',
+    f_legal:'कायदेशीर', f_disclaimerLink:'अस्वीकरण', f_privacy:'गोपनीयता धोरण', f_terms:'वापर अटी',
+    f_contact:'संपर्क', f_emergencyIndia:'आणीबाणी (भारत)',
+    f_ambulance:'रुग्णवाहिका: 108', f_emergency112:'आणीबाणी: 112', f_mentalHealthLine:'मानसिक आरोग्य (किरण): 1800-599-0019',
+    f_copyright:'© 2026 हेल्थवाइज एआय · एआय-निर्मित शैक्षणिक मजकूर · नेहमी परवानाधारक आरोग्य तज्ज्ञांचा सल्ला घ्या.',
+    cards:[
+      {title:'लक्षणे तपासा', desc:'लक्षणे सांगा किंवा निवडा'},
+      {title:'औषध माहिती', desc:'उपयोग, मात्रा, इशारे'},
+      {title:'निरोगी जीवनशैली', desc:'आहार, व्यायाम, झोप'},
+      {title:'मानसिक आरोग्य', desc:'ताण, चिंता, आधार'},
+      {title:'हृदय आरोग्य', desc:'कोलेस्टेरॉल, बीपी, तंदुरुस्ती'},
+      {title:'मधुमेह', desc:'कारणे, आहार, व्यवस्थापन'},
+      {title:'हाडे आणि सांधे', desc:'बळकटी, संधिवात, काळजी'},
+      {title:'बालरोग्य', desc:'वाढ, लसीकरण, ताप'},
+      {title:'ज्येष्ठ काळजी', desc:'निरोगी वृद्धत्व, हालचाल, औषधे'},
+      {title:'औषधांचा परस्परसंवाद', desc:'औषधांच्या संयोजनाची तपासणी करा'}
+    ]
+  }
+};
+function t(key){
+  const dict = I18N[state.lang] || I18N.en;
+  return (key in dict) ? dict[key] : I18N.en[key];
+}
+
+const EMERGENCY_KEYWORDS = ['chest pain','can\'t breathe','cant breathe','difficulty breathing','severe bleeding','heavy bleeding','stroke','face drooping','slurred speech','suicidal','kill myself','end my life','unconscious','not breathing','anaphylaxis','severe allergic'];
+
+function detectEmergency(text){
+  const t = String(text||'').toLowerCase();
+  return EMERGENCY_KEYWORDS.some(k => t.includes(k));
+}
+
+/* =========================== AI CALL HELPER =========================== */
+const AI_TIMEOUT_MS = 15000;
+async function callAI(systemPrompt, messages){
+  const langInstruction = state.lang !== 'en' ? `\n\nRespond in ${LANG_NAME[state.lang]}.` : '';
+  const controller = new AbortController();
+  const timeoutId = setTimeout(()=>controller.abort(), AI_TIMEOUT_MS);
+  let response;
+  try{
+    response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      signal: controller.signal,
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1200,
+        system: systemPrompt + langInstruction,
+        messages: messages
+      })
+    });
+  }catch(e){
+    if(e.name === 'AbortError') throw new Error('Request timed out');
+    throw e;
+  }finally{
+    clearTimeout(timeoutId);
+  }
+  if(!response.ok) throw new Error("API error " + response.status);
+  const data = await response.json();
+  const block = (data.content||[]).find(b=>b.type==='text');
+  if(!block) throw new Error("No response");
+  return block.text;
+}
+
+function parseJSON(raw){
+  let c = raw.trim().replace(/^```json/i,'').replace(/^```/,'').replace(/```$/,'').trim();
+  const a = c.indexOf('{'), b = c.lastIndexOf('}');
+  if(a!==-1 && b!==-1) c = c.slice(a,b+1);
+  return JSON.parse(c);
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str==null?'':String(str);
+  return d.innerHTML;
+}
+
+/* Known org homepages only — we never link to invented per-article URLs. */
+const SOURCE_URLS = {
+  'who':'https://www.who.int', 'world health organization':'https://www.who.int',
+  'cdc':'https://www.cdc.gov', 'centers for disease control':'https://www.cdc.gov',
+  'nih':'https://www.nih.gov', 'national institutes of health':'https://www.nih.gov',
+  'nimh':'https://www.nimh.nih.gov', 'national institute of mental health':'https://www.nimh.nih.gov',
+  'fda':'https://www.fda.gov', 'food and drug administration':'https://www.fda.gov',
+  'mohfw':'https://www.mohfw.gov.in', 'mohfw india':'https://www.mohfw.gov.in'
+};
+function renderSourceTags(sources){
+  if(!sources || !sources.length) return '';
+  return `<div class="source-tags">${sources.map(s=>{
+    const url = SOURCE_URLS[String(s).trim().toLowerCase()];
+    return url
+      ? `<a class="source-tag" href="${url}" target="_blank" rel="noopener">${escapeHtml(s)} ↗</a>`
+      : `<span class="source-tag">${escapeHtml(s)}</span>`;
+  }).join('')}</div>`;
+}
+
+/* =========================== OFFLINE FALLBACK CONTENT ===========================
+   Pre-written example responses so a live demo never dead-ends if the API is
+   rate-limited, slow, or offline. Used only when callAI() throws/times out,
+   and always shown with a clear "example content" banner — never silently. */
+const FALLBACK_BANNER = `<div class="fallback-note" style="margin-bottom:10px;">⚠️ <strong>Showing example content — live AI is currently unavailable.</strong> This is a pre-written sample, not a live response.</div>`;
+
+function pickFallback(list, text){
+  const t = String(text||'').toLowerCase();
+  const hit = list.find(e => e.keywords.some(k => t.includes(k)));
+  return hit || list.find(e => e.isDefault) || list[0];
+}
+
+const FALLBACK_ASSISTANT = [
+  { keywords:['headache'], data:{
+    possibleCauses:['Tension or stress','Dehydration','Lack of sleep','Eye strain'],
+    generalInfo:'Most headaches are tension-type and linked to stress, posture, or dehydration rather than anything serious.',
+    homeCare:['Rest in a quiet, dim room','Drink water','Apply a cold or warm compress to your head/neck'],
+    prevention:['Stay hydrated','Keep a regular sleep schedule','Take screen breaks every 30-45 minutes'],
+    seeDoctor:'See a doctor if the headache is sudden and severe ("worst of your life"), or comes with fever, stiff neck, or confusion.',
+    warningSigns:['Sudden, severe "thunderclap" headache','Headache with confusion, vision loss, or slurred speech'],
+    sources:['WHO','NIH']
+  }},
+  { keywords:['fever'], data:{
+    generalInfo:'Fever is usually the body\'s normal response to fighting an infection, and often resolves within a few days.',
+    homeCare:['Rest and stay hydrated','Use light clothing and bedding','Consider a fever-reducing medicine per package instructions'],
+    prevention:['Wash hands regularly','Stay up to date on vaccinations'],
+    seeDoctor:'See a doctor if fever is above 103°F (39.4°C), lasts more than 3 days, or is in an infant under 3 months.',
+    warningSigns:['Difficulty breathing','Stiff neck with sensitivity to light','Persistent vomiting'],
+    sources:['CDC','WHO']
+  }},
+  { keywords:['cholesterol','heart'], data:{
+    generalInfo:'Heart health is largely shaped by diet, physical activity, sleep, and avoiding tobacco.',
+    homeCare:['Favor fiber-rich foods and healthy fats','Aim for 150 minutes of moderate activity weekly','Limit added sugar and sodium'],
+    prevention:['Get regular blood pressure and cholesterol checks','Avoid smoking'],
+    seeDoctor:'Discuss your personal cholesterol/blood pressure targets and family history with a doctor.',
+    warningSigns:['Chest pain or pressure','Shortness of breath with exertion'],
+    sources:['WHO','NIH']
+  }},
+  { keywords:['dengue'], data:{
+    generalInfo:'Dengue is a mosquito-borne viral infection common in tropical regions, usually causing fever, rash, and body aches.',
+    possibleCauses:['Bite from an infected Aedes mosquito'],
+    homeCare:['Rest and stay well hydrated','Use paracetamol for fever (avoid aspirin/ibuprofen, which can worsen bleeding risk)'],
+    prevention:['Eliminate stagnant water near your home','Use mosquito repellent and nets'],
+    seeDoctor:'Seek care promptly if fever is high, or if there is severe abdominal pain, persistent vomiting, or bleeding.',
+    warningSigns:['Severe abdominal pain','Bleeding gums or persistent vomiting','Difficulty breathing'],
+    sources:['WHO','CDC']
+  }},
+  { isDefault:true, keywords:[], data:{
+    generalInfo:'General wellness rests on a handful of consistent habits: enough sleep, regular movement, balanced meals, hydration, and stress management.',
+    homeCare:['Aim for 7-9 hours of sleep','Stay hydrated through the day','Include fruits and vegetables in meals'],
+    prevention:['Keep up with routine check-ups and screenings','Stay active most days of the week'],
+    seeDoctor:'If you have a specific concern, it\'s always worth discussing it with a doctor for guidance tailored to you.',
+    sources:['WHO']
+  }}
+];
+
+const FALLBACK_LIBRARY = [
+  { keywords:['diabetes'], data:{
+    generalInfo:'Diabetes is a condition where the body has trouble regulating blood sugar, either due to insufficient insulin (Type 1) or insulin resistance (Type 2).',
+    possibleCauses:['Genetics and family history','Excess body weight, especially Type 2','Sedentary lifestyle'],
+    homeCare:['Monitor blood sugar as advised by your doctor','Eat balanced, consistent meals','Stay physically active'],
+    prevention:['Maintain a healthy weight','Limit sugary/processed foods','Get regular check-ups if at risk'],
+    seeDoctor:'See a doctor for diagnosis and a personalized management plan; untreated diabetes can damage the eyes, kidneys, nerves, and heart over time.',
+    warningSigns:['Extreme thirst or hunger','Frequent urination','Unexplained weight loss','Blurred vision'],
+    sources:['WHO','CDC','NIH']
+  }},
+  { keywords:['dengue'], data:{
+    generalInfo:'Dengue fever is a mosquito-borne viral illness common in tropical and subtropical regions, typically causing high fever, rash, and joint/muscle pain.',
+    possibleCauses:['Bite from an infected Aedes aegypti mosquito'],
+    homeCare:['Rest, hydrate well, use paracetamol for fever'],
+    prevention:['Remove standing water around the home','Use mosquito nets and repellent'],
+    seeDoctor:'Seek prompt care for high fever, especially with abdominal pain, bleeding, or persistent vomiting — these can signal a more severe form.',
+    warningSigns:['Severe abdominal pain','Bleeding gums/nose','Rapid breathing','Cold, clammy skin'],
+    sources:['WHO','CDC']
+  }},
+  { keywords:['hypertension','blood pressure'], data:{
+    generalInfo:'Hypertension (high blood pressure) is a common condition where the force of blood against artery walls stays consistently elevated.',
+    possibleCauses:['Family history','High salt intake','Obesity','Lack of physical activity','Chronic stress'],
+    homeCare:['Reduce sodium intake','Exercise regularly','Manage stress and get enough sleep'],
+    prevention:['Routine blood pressure checks','Maintain a healthy weight','Limit alcohol'],
+    seeDoctor:'See a doctor if readings are consistently at or above 130/80 mmHg, or for a personalized treatment plan.',
+    warningSigns:['Severe headache with blurred vision','Chest pain','Difficulty breathing'],
+    sources:['WHO','NIH']
+  }},
+  { keywords:['asthma'], data:{
+    generalInfo:'Asthma is a chronic condition where the airways narrow and swell, causing wheezing, breathlessness, and coughing.',
+    possibleCauses:['Allergens (dust, pollen, pet dander)','Air pollution or smoke','Respiratory infections','Exercise in some cases'],
+    homeCare:['Identify and avoid personal triggers','Use prescribed inhalers as directed','Keep indoor air clean'],
+    prevention:['Avoid known triggers','Get an annual flu vaccine if advised','Follow an asthma action plan from your doctor'],
+    seeDoctor:'See a doctor for diagnosis and an action plan; go to the ER for severe breathlessness that doesn\'t improve with a rescue inhaler.',
+    warningSigns:['Severe shortness of breath','Blue-tinted lips or fingertips','Inhaler not helping'],
+    sources:['WHO','NIH']
+  }},
+  { isDefault:true, keywords:[], data:{
+    generalInfo:'This is general educational content about common health conditions — causes, home care, prevention, and when to see a doctor.',
+    homeCare:['Follow any care plan given by your doctor', 'Track symptoms if they persist or change'],
+    prevention:['Regular check-ups help catch issues early'],
+    seeDoctor:'For a condition-specific answer, it\'s best to try again shortly once live AI is available, or consult a healthcare professional.',
+    sources:['WHO']
+  }}
+];
+
+const FALLBACK_SYMPTOM = [
+  { keywords:['fever','cough'], data:{
+    severity:'monitor',
+    possibleIllnesses:['Common cold (possible)','Flu (possible)','Viral infection (possible)'],
+    homeCare:['Rest and stay hydrated','Use a fever reducer per package instructions','Warm fluids for cough/throat comfort'],
+    seeDoctor:'See a doctor if fever exceeds 103°F (39.4°C), lasts more than 3 days, or breathing becomes difficult.',
+    warningSigns:['Difficulty breathing','Chest pain','Confusion','Bluish lips or face']
+  }},
+  { keywords:['headache','dizziness'], data:{
+    severity:'self-care',
+    possibleIllnesses:['Tension headache (likely)','Dehydration (possible)','Low blood sugar (possible)'],
+    homeCare:['Rest in a quiet, dim room','Drink water','Eat something if you haven\'t recently'],
+    seeDoctor:'See a doctor if it\'s the worst headache of your life, sudden and severe, or paired with vision changes or confusion.',
+    warningSigns:['Sudden severe headache','Vision loss','Slurred speech','Weakness on one side']
+  }},
+  { keywords:['nausea','diarrhea'], data:{
+    severity:'monitor',
+    possibleIllnesses:['Mild food-related upset (possible)','Viral gastroenteritis (possible)'],
+    homeCare:['Sip clear fluids/oral rehydration solution frequently','Eat bland foods (rice, toast, bananas) as tolerated','Rest'],
+    seeDoctor:'See a doctor if symptoms last more than 2 days, you notice blood, or signs of dehydration appear.',
+    warningSigns:['Signs of dehydration (dizziness, very dark urine)','Blood in stool or vomit','High fever']
+  }},
+  { isDefault:true, keywords:[], data:{
+    severity:'monitor',
+    possibleIllnesses:['Several common, usually mild conditions can cause these symptoms'],
+    homeCare:['Rest, stay hydrated, and monitor how symptoms change over the next 24-48 hours'],
+    seeDoctor:'If symptoms worsen, persist beyond a few days, or concern you, it\'s best to check in with a doctor.',
+    warningSigns:['Severe or rapidly worsening symptoms','Difficulty breathing','High fever that won\'t come down']
+  }}
+];
+
+function saveHistory(view, title, transcript){
+  state.history.unshift({id:Date.now(), view, title, date:new Date().toLocaleString(), transcript});
+  if(state.history.length>30) state.history.pop();
+  persistState();
+}
+
+/* =========================== ROUTER =========================== */
+function navigate(view){
+  window.location.hash = view;
+}
+window.addEventListener('hashchange', render);
+
+const NAV_KEY = {home:'nav_home', assistant:'nav_assistant', 'symptom-checker':'nav_symptom', prevention:'nav_prevention', library:'nav_library', emergency:'nav_emergency', about:'nav_about'};
+
+function renderNav(){
+  const ul = document.getElementById('navLinks');
+  const current = (window.location.hash||'#home').slice(1);
+  ul.innerHTML = NAV.map(n=>`<li><a href="#${n.id}" class="${current===n.id?'active':''}">${t(NAV_KEY[n.id])}</a></li>`).join('');
+}
+
+/* Static chrome outside the router (disclaimer bar, footer, login button) */
+function applyChromeI18n(){
+  document.getElementById('disclaimerBar').innerHTML = t('disclaimer');
+  document.getElementById('fBrand').textContent = t('f_brand');
+  document.getElementById('fEmergencyNumbers').textContent = t('f_emergencyNumbers');
+  document.getElementById('fAbout').textContent = t('f_about');
+  document.getElementById('fLegal').textContent = t('f_legal');
+  document.getElementById('fDisclaimerLink').textContent = t('f_disclaimerLink');
+  document.getElementById('fPrivacy').textContent = t('f_privacy');
+  document.getElementById('fTerms').textContent = t('f_terms');
+  document.getElementById('fContact').textContent = t('f_contact');
+  document.getElementById('fEmergencyIndia').textContent = t('f_emergencyIndia');
+  document.getElementById('fAmbulance').textContent = t('f_ambulance');
+  document.getElementById('fEmergency112').textContent = t('f_emergency112');
+  document.getElementById('fMentalHealthLine').textContent = t('f_mentalHealthLine');
+  document.getElementById('fCopyright').textContent = t('f_copyright');
+  if(!state.loggedIn) document.getElementById('loginBtn').textContent = t('login');
+}
+
+/* =========================== GENERIC AI PANEL COMPONENT =========================== */
+/* Reusable chat-style panel used by Assistant, Library, Medicine, Prevention, Mental Health */
+function buildAIPanel(cfg){
+  // cfg: {key, systemPrompt, placeholder, chips, resultSchemaHint}
+  const panelId = 'panel_'+cfg.key;
+  setTimeout(()=>{
+    const root = document.getElementById(panelId);
+    if(!root) return;
+    const chatBox = root.querySelector('.chat-box');
+    const input = root.querySelector('textarea');
+    const sendBtn = root.querySelector('.send-btn');
+    const micBtn = root.querySelector('.mic-btn');
+    let history = [];
+    let busy = false;
+
+    function addUserMsg(text){
+      const d = document.createElement('div');
+      d.className='msg user';
+      d.textContent = text;
+      chatBox.appendChild(d);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+    function addAiHtml(html){
+      const d = document.createElement('div');
+      d.className='msg ai';
+      d.innerHTML = `<div class="ai-tag">HealthWise AI</div>${html}`;
+      chatBox.appendChild(d);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return d;
+    }
+    function renderStructured(data){
+      let html = '';
+      if(data.emergency){
+        html += `<div class="error-note" style="margin-bottom:10px;"><strong>⚠ This may be a medical emergency.</strong> Please contact emergency services (India: 112 / Ambulance 108) or go to the nearest ER immediately.</div>`;
+      }
+      if(data.possibleCauses) html += `<div class="ai-section"><h4>Possible Causes</h4><ul>${data.possibleCauses.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul></div>`;
+      if(data.generalInfo) html += `<div class="ai-section"><h4>General Information</h4><p>${escapeHtml(data.generalInfo)}</p></div>`;
+      if(data.homeCare) html += `<div class="ai-section"><h4>Home Care Tips</h4><ul>${data.homeCare.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul></div>`;
+      if(data.prevention) html += `<div class="ai-section"><h4>Prevention</h4><ul>${data.prevention.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul></div>`;
+      if(data.seeDoctor) html += `<div class="ai-section"><h4>When to See a Doctor</h4><p>${escapeHtml(data.seeDoctor)}</p></div>`;
+      if(data.warningSigns) html += `<div class="ai-section"><h4 class="warn">Emergency Warning Signs</h4><ul>${data.warningSigns.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul></div>`;
+      if(data.answer) html += `<div class="ai-section"><p>${escapeHtml(data.answer)}</p></div>`;
+      if(data.sections){
+        data.sections.forEach(s=>{
+          html += `<div class="ai-section"><h4>${escapeHtml(s.title)}</h4><p>${escapeHtml(s.body)}</p></div>`;
+        });
+      }
+      if(data.sources) html += renderSourceTags(data.sources);
+      html += `<div class="mini-disclaimer">Educational only — AI-generated, not a diagnosis. Always confirm with a licensed healthcare professional.</div>`;
+      return html;
+    }
+    async function send(text){
+      if(!text || busy) return;
+      addUserMsg(text);
+      history.push({role:'user', content:text});
+      input.value='';
+      busy = true; sendBtn.disabled = true;
+      const thinkingEl = addAiHtml(`<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span>`);
+      try{
+        if(detectEmergency(text)){
+          thinkingEl.remove();
+          addAiHtml(renderStructured({emergency:true, warningSigns:['Seek immediate emergency care — this tool cannot assess emergencies safely.']}));
+        } else {
+          const raw = await callAI(cfg.systemPrompt, history);
+          history.push({role:'assistant', content:raw});
+          thinkingEl.remove();
+          let data;
+          try{ data = parseJSON(raw); } catch(e){ data = {answer: raw}; }
+          addAiHtml(renderStructured(data));
+        }
+        saveHistory(cfg.key, text.slice(0,40), chatBox.innerHTML);
+      }catch(err){
+        thinkingEl.remove();
+        const fallbackList = cfg.key==='assistant' ? FALLBACK_ASSISTANT : cfg.key==='library' ? FALLBACK_LIBRARY : null;
+        if(fallbackList){
+          const picked = pickFallback(fallbackList, text);
+          addAiHtml(FALLBACK_BANNER + renderStructured(picked.data));
+          saveHistory(cfg.key, text.slice(0,40), chatBox.innerHTML);
+        } else {
+          addAiHtml(`<div class="error-note">Something went wrong reaching the AI. Please try again.</div>`);
+        }
+      }finally{
+        busy=false; sendBtn.disabled=false; input.focus();
+      }
+    }
+    sendBtn.addEventListener('click', ()=>send(input.value.trim()));
+    input.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.shiftKey){e.preventDefault(); send(input.value.trim());}});
+    root.querySelectorAll('.qchip').forEach(chip=>{
+      chip.addEventListener('click', ()=>send(chip.dataset.q));
+    });
+    if(micBtn){
+      micBtn.addEventListener('click', ()=>startVoiceInput(input, micBtn));
+      if(!SPEECH_RECOGNITION){
+        micBtn.title = 'Voice input not supported in this browser';
+        micBtn.style.opacity = '0.5';
+      }
+    }
+  },0);
+
+  return `
+    <div class="panel" id="${panelId}">
+      <div class="chip-row">${(cfg.chips||[]).map(q=>`<button class="qchip" data-q="${escapeHtml(q)}">${escapeHtml(q)}</button>`).join('')}</div>
+      <div class="chat-box"></div>
+      <div class="chat-input-row">
+        <textarea rows="1" placeholder="${escapeHtml(cfg.placeholder)}" aria-label="Message"></textarea>
+        <button class="round-btn mic-btn" aria-label="Voice input">🎤</button>
+        <button class="round-btn send-btn" aria-label="Send">➤</button>
+      </div>
+    </div>`;
+}
+
+const SPEECH_RECOGNITION = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function showMicNote(micBtn, text){
+  let note = micBtn.parentElement.querySelector('.mic-note');
+  if(!note){
+    note = document.createElement('div');
+    note.className = 'mic-note';
+    note.style.cssText = 'width:100%;order:99;font-size:12px;color:var(--muted);margin-top:6px;';
+    micBtn.parentElement.appendChild(note);
+  }
+  note.textContent = text;
+  clearTimeout(note._t);
+  note._t = setTimeout(()=>{ note.textContent=''; }, 4000);
+}
+
+function startVoiceInput(input, micBtn){
+  if(!SPEECH_RECOGNITION){
+    showMicNote(micBtn, 'Voice input isn\'t supported in this browser — try typing instead, or use Chrome.');
+    return;
+  }
+  const rec = new SPEECH_RECOGNITION();
+  rec.lang = state.lang==='hi'?'hi-IN': state.lang==='mr'?'mr-IN':'en-IN';
+  rec.onstart = ()=> micBtn.classList.add('listening');
+  rec.onend = ()=> micBtn.classList.remove('listening');
+  rec.onerror = (e)=>{
+    micBtn.classList.remove('listening');
+    const msg = e.error === 'not-allowed' || e.error === 'permission-denied'
+      ? 'Microphone permission was blocked — you can still type your question.'
+      : 'Voice input had a hiccup — feel free to type instead.';
+    showMicNote(micBtn, msg);
+  };
+  rec.onresult = (e)=>{ input.value = e.results[0][0].transcript; };
+  try{ rec.start(); }
+  catch(e){ showMicNote(micBtn, 'Microphone unavailable here — you can still type your question.'); }
+}
+
+
+/* =========================== VIEWS =========================== */
+function viewHome(){
+  return `
+  <section class="hero">
+    <span class="float-icon" style="top:20%;left:8%;">💊</span>
+    <span class="float-icon" style="top:60%;left:15%;">🩺</span>
+    <span class="float-icon" style="top:30%;right:10%;">❤️</span>
+    <span class="float-icon" style="top:65%;right:16%;">🧬</span>
+    <h1>${t('hero_title')}</h1>
+    <p>${t('hero_sub')}</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary btn-lg" onclick="navigate('assistant')">${t('hero_ask')}</button>
+      <button class="btn btn-outline btn-lg" onclick="navigate('library')">${t('hero_explore')}</button>
+    </div>
+  </section>
+  <section class="section-pad container">
+    <h2 class="section-title">${t('dash_title')}</h2>
+    <p class="section-sub">${t('dash_sub')}</p>
+    <div class="card-grid" id="dashCards"></div>
+  </section>`;
+}
+
+const DASH_CARDS = [
+  {emoji:'🤒', title:'Check Symptoms', desc:'Describe or select symptoms', view:'symptom-checker'},
+  {emoji:'💊', title:'Medicine Information', desc:'Uses, dosage, warnings', view:'medicine'},
+  {emoji:'🥗', title:'Healthy Lifestyle', desc:'Diet, exercise, sleep', view:'prevention'},
+  {emoji:'🧠', title:'Mental Health', desc:'Stress, anxiety, support', view:'mental-health'},
+  {emoji:'❤️', title:'Heart Health', desc:'Cholesterol, BP, fitness', view:'assistant', seed:'How can I keep my heart healthy?'},
+  {emoji:'🩺', title:'Diabetes', desc:'Causes, diet, management', view:'library', seed:'Diabetes'},
+  {emoji:'🦴', title:'Bones & Joints', desc:'Strength, arthritis, care', view:'assistant', seed:'How to keep my bones and joints healthy?'},
+  {emoji:'👶', title:'Child Health', desc:'Growth, vaccination, fever', view:'assistant', seed:'What should I know about common childhood fevers?'},
+  {emoji:'👵', title:'Senior Care', desc:'Aging well, mobility, meds', view:'assistant', seed:'What are key health priorities for seniors?'},
+  {emoji:'⚠️', title:'Medicine Interactions', desc:'Check drug combinations', view:'med-interactions'}
+];
+
+function viewSymptomChecker(){
+  const SYMPTOMS = ['Fever','Cough','Body Pain','Fatigue','Headache','Sore Throat','Nausea','Diarrhea','Shortness of Breath','Rash','Dizziness','Chest Discomfort'];
+  return `
+  <section class="section-pad container">
+    <div class="view-header"><h2>🤒 Smart Symptom Checker</h2><p>Select what you're experiencing for an AI-generated overview.</p></div>
+    <div class="panel">
+      <div class="checkbox-grid" id="symptomGrid">
+        ${SYMPTOMS.map(s=>`<label class="check-item"><input type="checkbox" value="${s}"> ${s}</label>`).join('')}
+      </div>
+      <div class="form-grid single" style="margin-bottom:14px;">
+        <div>
+          <label for="symptomExtra">Anything else to add? (optional)</label>
+          <input type="text" id="symptomExtra" placeholder="e.g. started 2 days ago, worse at night">
+        </div>
+      </div>
+      <button class="btn btn-primary" id="analyzeBtn">Analyze Symptoms</button>
+      <div id="symptomResult" style="margin-top:20px;"></div>
+    </div>
+  </section>`;
+}
+
+function viewLibrary(){
+  return `
+  <section class="section-pad container">
+    <div class="view-header"><h2>📚 AI Disease Library</h2><p>Search any condition for an AI-generated overview.</p></div>
+    ${buildAIPanel({
+      key:'library',
+      systemPrompt:`You are a medical information generator for a Disease Library. Given a disease/condition name or question, respond ONLY with raw JSON (no markdown fences) in this shape:
+{"generalInfo":"definition in 1-2 sentences","possibleCauses":["cause1","cause2","cause3"],"homeCare":["lifestyle tip1","diet tip2","exercise tip3"],"prevention":["prevention tip1","tip2"],"seeDoctor":"when to seek medical care for this condition, plus common complications if untreated, in 2-3 sentences","warningSigns":["red flag symptom1","red flag2"],"sources":["WHO","CDC","NIH"]}
+Keep everything factual, general, and non-diagnostic for any individual. Never tell the user they have or don't have the condition.`,
+      placeholder:'Search a condition, e.g. Diabetes, Dengue...',
+      chips:['Diabetes','Dengue','Hypertension','Asthma']
+    })}
+  </section>`;
+}
+
+function viewMedicine(){
+  return `
+  <section class="section-pad container">
+    <div class="view-header"><h2>💊 Medicine Information</h2><p>Search a medicine for general educational information.</p></div>
+    ${buildAIPanel({
+      key:'medicine',
+      systemPrompt:`You are a medicine information generator. Given a medicine name, respond ONLY with raw JSON (no markdown fences):
+{"generalInfo":"what it is / drug class, 1 sentence","possibleCauses":null,"sections":[{"title":"Uses","body":"..."},{"title":"General Dosage Guidelines","body":"typical general adult OTC dosing range if commonly known and safe to state (e.g. Paracetamol), always noting to follow package instructions or a doctor/pharmacist for exact dosing, especially for children, pregnancy, or existing conditions"},{"title":"Side Effects","body":"..."},{"title":"Warnings","body":"..."},{"title":"Storage","body":"..."},{"title":"When NOT to Use","body":"..."}],"sources":["NIH","WHO"]}
+Never give personalized dosing for a specific user's condition. Always defer to package instructions and a doctor or pharmacist. If asked about a controlled or recreational substance rather than a legitimate medicine, politely decline and redirect to a pharmacist.`,
+      placeholder:'Search a medicine, e.g. Paracetamol...',
+      chips:['Paracetamol', 'Ibuprofen', 'Cetirizine']
+    })}
+  </section>`;
+}
+
+function viewMedInteractions(){
+  return `
+  <section class="section-pad container">
+    <div class="view-header"><h2>⚠️ Medicine Interaction Checker</h2><p>List the medicines or supplements you're taking to get a general, educational overview of possible interactions.</p></div>
+    <div class="panel">
+      <div id="medRows" class="form-grid single" style="margin-bottom:10px;">
+        <div><label>Medicine 1</label><input type="text" class="med-input" placeholder="e.g. Paracetamol"></div>
+        <div><label>Medicine 2</label><input type="text" class="med-input" placeholder="e.g. Ibuprofen"></div>
+        <div><label>Medicine 3 (optional)</label><input type="text" class="med-input" placeholder="e.g. Cetirizine"></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+        <button class="btn btn-outline" id="addMedRowBtn" type="button">+ Add another medicine</button>
+      </div>
+      <button class="btn btn-primary" id="checkInteractionsBtn">Check Interactions</button>
+      <div id="interactionResult" style="margin-top:20px;"></div>
+    </div>
+  </section>`;
+}
+
+function viewAssistant(seed){
+  return `
+  <section class="section-pad container">
+    <div class="view-header"><h2>🩺 AI Health Assistant</h2><p>Ask anything — symptoms, causes, prevention, or general questions.</p></div>
+    ${buildAIPanel({
+      key:'assistant',
+      systemPrompt:`You are HealthWise AI's main assistant. Given a health question, respond ONLY with raw JSON (no markdown fences):
+{"possibleCauses":["...","..."],"generalInfo":"plain-language general info, 2-3 sentences","homeCare":["tip1","tip2"],"prevention":["tip1","tip2"],"seeDoctor":"1-2 sentences on when to see a doctor","warningSigns":["red flag1","red flag2"],"sources":["WHO","CDC","NIH"]}
+If the question doesn't need all fields (e.g. a general "what causes X" question), you may omit possibleCauses/homeCare and just answer via generalInfo. Never diagnose. Always err toward recommending professional care when uncertain.`,
+      placeholder:'e.g. "I have a headache" or "What is dengue?"',
+      chips:['I have a headache','What causes fever?','How to reduce cholesterol?','What is dengue?']
+    })}
+  </section>`;
+}
+
+const PREVENTION_CARDS = [
+  {emoji:'💉', title:'Vaccination', q:'Give me general vaccination and immunization guidance for adults.'},
+  {emoji:'🥗', title:'Healthy Diet', q:'What does a healthy, balanced diet look like?'},
+  {emoji:'🏃', title:'Exercise', q:'How much exercise do I need and what kind?'},
+  {emoji:'😴', title:'Sleep', q:'What are good sleep hygiene habits?'},
+  {emoji:'🧘', title:'Mental Wellness', q:'How can I support my mental wellness day to day?'},
+  {emoji:'💧', title:'Water Intake', q:'How much water should I drink and why does it matter?'}
+];
+function viewPrevention(){
+  return `
+  <section class="section-pad container">
+    <div class="view-header"><h2>🥗 Prevention Center</h2><p>Pick a topic for AI-generated prevention tips.</p></div>
+    <div class="card-grid" id="prevCards" style="margin-bottom:24px;"></div>
+    <div id="prevPanelWrap"></div>
+  </section>`;
+}
+
+function viewMentalHealth(){
+  return `
+  <section class="section-pad container">
+    <div class="view-header"><h2>🧠 Mental Health</h2><p>A supportive space for stress, anxiety, and general mental wellness questions.</p></div>
+    ${buildAIPanel({
+      key:'mental',
+      systemPrompt:`You are a supportive, warm mental health information assistant (not a therapist). Given what the user shares, respond ONLY with raw JSON (no markdown fences):
+{"generalInfo":"warm, validating 1-2 sentence acknowledgement + general info","homeCare":["stress management tip","breathing/relaxation tip","sleep tip"],"seeDoctor":"encouragement to consider professional support (therapist/counselor) framed supportively, not alarmingly","warningSigns":["signs that indicate reaching out to a mental health professional or crisis line is important"],"sources":["WHO","NIMH"]}
+If there is ANY indication of crisis, self-harm, or suicidal ideation, instead respond with: {"emergency":true,"generalInfo":"a calm, caring message encouraging the person to reach out now","warningSigns":["Contact a crisis line immediately: KIRAN 1800-599-0019 (India), or local emergency services"]}
+Never minimize distress. Never give clinical diagnoses.`,
+      placeholder:'e.g. "I feel anxious lately"',
+      chips:['I feel anxious','I have trouble sleeping','I feel stressed about work']
+    })}
+  </section>`;
+}
+
+function viewEmergency(){
+  return `
+  <section class="section-pad container">
+    <div class="emergency-hero">
+      <button class="big-emergency-btn" id="bigEmgBtn">🚨 Emergency Symptoms</button>
+      <p style="margin-top:16px;font-weight:700;color:var(--red);">If you or someone nearby may be having a medical emergency, seek emergency medical care immediately.</p>
+      <div class="emg-numbers">
+        <span class="emg-num">🚑 Ambulance: 108</span>
+        <span class="emg-num">🆘 Emergency: 112</span>
+        <span class="emg-num">🧠 Mental Health (KIRAN): 1800-599-0019</span>
+      </div>
+    </div>
+    <div class="emg-list">
+      <div class="emg-item"><strong>Chest Pain</strong>Sudden, severe, or spreading chest pain — especially with sweating, nausea, or shortness of breath — needs emergency care immediately.</div>
+      <div class="emg-item"><strong>Stroke</strong>Face drooping, arm weakness, slurred speech: call emergency services right away. Time matters.</div>
+      <div class="emg-item"><strong>Difficulty Breathing</strong>Severe shortness of breath, gasping, or blue-tinted lips/skin requires immediate emergency care.</div>
+      <div class="emg-item"><strong>Heavy Bleeding</strong>Bleeding that won't stop with direct pressure needs urgent emergency attention.</div>
+      <div class="emg-item"><strong>High Fever in Babies</strong>A fever above 100.4°F (38°C) in an infant under 3 months needs urgent medical evaluation.</div>
+    </div>
+  </section>`;
+}
+
+function viewAbout(){
+  return `
+  <section class="section-pad container">
+    <div class="view-header"><h2>About HealthWise AI</h2></div>
+    <div class="panel">
+      <p>HealthWise AI is an educational health information companion built with Generative AI. It explains symptoms, suggests preventive care, and answers general health questions — always clearly labeled as AI-generated and never as a diagnosis.</p>
+      <div class="ai-section"><h4>Responsible AI Commitments</h4><ul>
+        <li>Never claims to diagnose diseases</li>
+        <li>Always displays a medical disclaimer</li>
+        <li>Encourages professional care for serious symptoms</li>
+        <li>Detects emergency language and prominently advises immediate care</li>
+        <li>Clearly distinguishes cited sources from AI-generated guidance</li>
+      </ul></div>
+      <div class="ai-section"><h4 class="warn">Known Limitations / Roadmap</h4><ul>
+        <li>This is a hackathon prototype — there is no real backend, database, or authentication. Login and profile data live only in this browser's local storage.</li>
+        <li>Source tags (WHO, CDC, NIH, etc.) link to the organization's official homepage only — we do not fabricate or link to specific per-condition articles, since those can't be verified.</li>
+        <li>All AI content is educational and general-purpose. It is not personalized medical advice and should never replace a licensed healthcare professional.</li>
+        <li>The medicine interaction checker and symptom checker give general, non-diagnostic overviews — they cannot account for a person's full medical history.</li>
+        <li>Voice input depends on browser support (works best in Chrome) and requires microphone permission.</li>
+        <li>Roadmap: real backend + secure auth, verified per-article citations, multi-turn clarifying questions in the symptom checker, and expanded regional language support.</li>
+      </ul></div>
+    </div>
+  </section>`;
+}
+
+function viewNutrition(){
+  return `
+  <section class="section-pad container">
+    <div class="view-header"><h2>🍎 Nutrition Assistant</h2><p>Get general calorie, protein, and hydration guidance.</p></div>
+    <div class="panel">
+      <div class="form-grid">
+        <div><label for="nAge">Age</label><input type="number" id="nAge" placeholder="e.g. 25"></div>
+        <div><label for="nGender">Gender</label><select id="nGender" class="form-select"><option>Female</option><option>Male</option><option>Other</option></select></div>
+        <div><label for="nHeight">Height (cm)</label><input type="number" id="nHeight" placeholder="e.g. 165"></div>
+        <div><label for="nWeight">Weight (kg)</label><input type="number" id="nWeight" placeholder="e.g. 60"></div>
+        <div><label for="nGoal">Goal</label><select id="nGoal" class="form-select"><option>Maintain weight</option><option>Lose weight</option><option>Gain muscle</option><option>General wellness</option></select></div>
+      </div>
+      <button class="btn btn-primary" id="nutritionBtn" style="margin-top:14px;">Get Guidance</button>
+      <div id="nutritionResult" style="margin-top:18px;"></div>
+    </div>
+  </section>`;
+}
+
+function viewBMI(){
+  return `
+  <section class="section-pad container">
+    <div class="view-header"><h2>⚖️ BMI Calculator</h2><p>Quick body mass index estimate and general advice.</p></div>
+    <div class="panel">
+      <div class="form-grid">
+        <div><label for="bmiHeight">Height (cm)</label><input type="number" id="bmiHeight" placeholder="e.g. 170"></div>
+        <div><label for="bmiWeight">Weight (kg)</label><input type="number" id="bmiWeight" placeholder="e.g. 65"></div>
+      </div>
+      <button class="btn btn-primary" id="bmiBtn" style="margin-top:14px;">Calculate BMI</button>
+      <div id="bmiResult"></div>
+    </div>
+  </section>`;
+}
+
+const RISK_QUESTIONS = [
+  {q:'Do you smoke?', key:'smoke'},
+  {q:'Do you exercise regularly (3+ times/week)?', key:'exercise'},
+  {q:'Do you drink alcohol regularly?', key:'alcohol'},
+  {q:'Any family history of heart disease or diabetes?', key:'family'},
+  {q:'Do you have high blood pressure?', key:'bp'}
+];
+function viewRiskChecker(){
+  return `
+  <section class="section-pad container">
+    <div class="view-header"><h2>📋 Health Risk Checker</h2><p>Answer a few quick questions for a general risk overview.</p></div>
+    <div class="panel">
+      ${RISK_QUESTIONS.map(rq=>`
+        <div class="risk-q">
+          <p>${rq.q}</p>
+          <div class="risk-opts" data-key="${rq.key}">
+            <button class="risk-opt" data-val="yes">Yes</button>
+            <button class="risk-opt" data-val="no">No</button>
+          </div>
+        </div>`).join('')}
+      <button class="btn btn-primary" id="riskBtn" style="margin-top:8px;">Get My Risk Overview</button>
+      <div id="riskResult"></div>
+    </div>
+  </section>`;
+}
+
+function viewTipsNews(){
+  return `
+  <section class="section-pad container">
+    <div class="view-header"><h2>💡 Daily Health Tips & News</h2><p>A fresh AI-generated tip, plus a general awareness digest.</p></div>
+    <div class="panel" style="margin-bottom:20px;">
+      <div id="dailyTipBox" style="font-size:15px;">Loading today's tip...</div>
+      <button class="btn btn-outline" id="newTipBtn" style="margin-top:12px;">New Tip</button>
+    </div>
+    <div class="panel">
+      <h3 style="margin-bottom:14px;">Health Awareness Digest</h3>
+      <div id="newsBox">Loading digest...</div>
+      <div class="mini-disclaimer">AI-generated general awareness content, not live breaking news. For real-time updates, see <a href="https://www.who.int" target="_blank" rel="noopener">WHO</a>, <a href="https://www.cdc.gov" target="_blank" rel="noopener">CDC</a>, or <a href="https://mohfw.gov.in" target="_blank" rel="noopener">MoHFW India</a>.</div>
+    </div>
+  </section>`;
+}
+
+function viewProfile(){
+  const p = state.profile;
+  return `
+  <section class="section-pad container">
+    <div class="view-header"><h2>👤 Profile & History</h2><p>Your session details and past AI conversations.</p></div>
+    <div class="panel" style="margin-bottom:20px;">
+      <h3 style="margin-bottom:14px;">Profile</h3>
+      <div class="form-grid">
+        <div><label for="pName">Name</label><input type="text" id="pName" value="${escapeHtml(p.name)}"></div>
+        <div><label for="pAge">Age</label><input type="number" id="pAge" value="${escapeHtml(p.age)}"></div>
+        <div><label for="pGender">Gender</label><input type="text" id="pGender" value="${escapeHtml(p.gender)}"></div>
+        <div><label for="pHeight">Height (cm)</label><input type="number" id="pHeight" value="${escapeHtml(p.height)}"></div>
+        <div><label for="pWeight">Weight (kg)</label><input type="number" id="pWeight" value="${escapeHtml(p.weight)}"></div>
+        <div><label for="pInterests">Medical Interests</label><input type="text" id="pInterests" value="${escapeHtml(p.interests)}" placeholder="e.g. heart health, diabetes"></div>
+      </div>
+      <p class="mini-disclaimer">No sensitive diagnoses are stored unless you choose to add them here. Data is kept in this session only.</p>
+      <button class="btn btn-primary" id="saveProfileBtn" style="margin-top:10px;">Save Profile</button>
+    </div>
+    <div class="panel">
+      <h3 style="margin-bottom:14px;">Chat History (this session)</h3>
+      <div id="historyList">${state.history.length===0 ? '<p style="color:var(--muted);font-size:13.5px;">No conversations yet — start with the AI Assistant.</p>' : state.history.map(h=>`<div class="history-item"><div class="h-date">${h.date} · ${h.view}</div>${escapeHtml(h.title)}</div>`).join('')}</div>
+    </div>
+  </section>`;
+}
+
+/* =========================== MAIN RENDER =========================== */
+function render(){
+  renderNav();
+  applyChromeI18n();
+  const hash = (window.location.hash || '#home').replace('#','');
+  const app = document.getElementById('app');
+  const [view, seedParam] = hash.split('?seed=');
+
+  const routes = {
+    'home': viewHome,
+    'assistant': ()=>viewAssistant(seedParam),
+    'symptom-checker': viewSymptomChecker,
+    'library': viewLibrary,
+    'medicine': viewMedicine,
+    'med-interactions': viewMedInteractions,
+    'prevention': viewPrevention,
+    'mental-health': viewMentalHealth,
+    'emergency': viewEmergency,
+    'about': viewAbout,
+    'nutrition': viewNutrition,
+    'bmi': viewBMI,
+    'risk-checker': viewRiskChecker,
+    'tips-news': viewTipsNews,
+    'profile': viewProfile
+  };
+  const fn = routes[view] || viewHome;
+  app.innerHTML = fn();
+  postRender(view, seedParam);
+  window.scrollTo(0,0);
+}
+
+function postRender(view, seedParam){
+  if(view==='home'){
+    const cardText = t('cards');
+    document.getElementById('dashCards').innerHTML = DASH_CARDS.map((c,i)=>`
+      <button class="card" onclick="navigate('${c.view}${c.seed?'?seed='+encodeURIComponent(c.seed):''}')">
+        <span class="emoji">${c.emoji}</span><h3>${cardText[i].title}</h3><p>${cardText[i].desc}</p>
+      </button>`).join('');
+  }
+  if(view==='assistant' && seedParam){
+    setTimeout(()=>{
+      const ta = document.querySelector('#panel_assistant textarea');
+      const btn = document.querySelector('#panel_assistant .send-btn');
+      if(ta && btn){ ta.value = decodeURIComponent(seedParam); btn.click(); }
+    }, 60);
+  }
+  if(view==='prevention'){
+    const cardsEl = document.getElementById('prevCards');
+    cardsEl.innerHTML = PREVENTION_CARDS.map((c,i)=>`
+      <button class="card" data-i="${i}">
+        <span class="emoji">${c.emoji}</span><h3>${c.title}</h3><p>Tap for AI tips</p>
+      </button>`).join('');
+    cardsEl.querySelectorAll('.card').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const c = PREVENTION_CARDS[btn.dataset.i];
+        const wrap = document.getElementById('prevPanelWrap');
+        wrap.innerHTML = buildAIPanel({
+          key:'prev_'+btn.dataset.i,
+          systemPrompt:`You are a preventive health tips generator. Respond ONLY with raw JSON (no markdown fences): {"generalInfo":"1-2 sentence overview","homeCare":["tip1","tip2","tip3","tip4"],"sources":["WHO","CDC"]}`,
+          placeholder:'Ask a follow-up question...',
+          chips:[]
+        });
+        setTimeout(()=>{
+          const ta = wrap.querySelector('textarea');
+          const btn2 = wrap.querySelector('.send-btn');
+          if(ta && btn2){ ta.value = c.q; btn2.click(); }
+        }, 30);
+      });
+    });
+  }
+  if(view==='symptom-checker'){
+    document.getElementById('analyzeBtn').addEventListener('click', analyzeSymptoms);
+  }
+  if(view==='med-interactions'){
+    const rowsEl = document.getElementById('medRows');
+    document.getElementById('addMedRowBtn').addEventListener('click', ()=>{
+      const count = rowsEl.querySelectorAll('.med-input').length;
+      if(count>=6){ return; }
+      const wrap = document.createElement('div');
+      wrap.innerHTML = `<label>Medicine ${count+1} (optional)</label><input type="text" class="med-input" placeholder="e.g. Aspirin">`;
+      rowsEl.appendChild(wrap);
+      wrap.querySelector('input').focus();
+    });
+    document.getElementById('checkInteractionsBtn').addEventListener('click', checkInteractions);
+  }
+  if(view==='nutrition'){
+    document.getElementById('nutritionBtn').addEventListener('click', getNutrition);
+  }
+  if(view==='bmi'){
+    document.getElementById('bmiBtn').addEventListener('click', calcBMI);
+  }
+  if(view==='risk-checker'){
+    document.querySelectorAll('.risk-opts').forEach(group=>{
+      group.querySelectorAll('.risk-opt').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          group.querySelectorAll('.risk-opt').forEach(b=>b.classList.remove('selected'));
+          btn.classList.add('selected');
+          state.riskAnswers[group.dataset.key] = btn.dataset.val;
+          persistState();
+        });
+      });
+    });
+    document.getElementById('riskBtn').addEventListener('click', getRiskOverview);
+  }
+  if(view==='emergency'){
+    document.getElementById('bigEmgBtn').addEventListener('click', ()=>{
+      alert('If this is a real emergency, call 108 (Ambulance) or 112 immediately. Do not wait for AI guidance.');
+    });
+  }
+  if(view==='tips-news'){
+    loadDailyTip();
+    loadNewsDigest();
+    document.getElementById('newTipBtn').addEventListener('click', loadDailyTip);
+  }
+  if(view==='profile'){
+    document.getElementById('saveProfileBtn').addEventListener('click', ()=>{
+      state.profile = {
+        name:document.getElementById('pName').value,
+        age:document.getElementById('pAge').value,
+        gender:document.getElementById('pGender').value,
+        height:document.getElementById('pHeight').value,
+        weight:document.getElementById('pWeight').value,
+        interests:document.getElementById('pInterests').value
+      };
+      persistState();
+      alert('Profile saved — it will still be here after a refresh.');
+    });
+  }
+}
+
+/* ---------- Symptom Checker Logic ---------- */
+function renderSymptomResult(data, bannerHtml){
+  const sevClass = {'self-care':'sev-selfcare','monitor':'sev-monitor','see-doctor':'sev-doctor','emergency':'sev-emergency'}[data.severity] || 'sev-monitor';
+  const sevLabel = {'self-care':'Self-Care','monitor':'Monitor','see-doctor':'See a Doctor','emergency':'Emergency'}[data.severity] || 'Monitor';
+  return `
+      ${bannerHtml||''}
+      <span class="severity-badge ${sevClass}">${sevLabel}</span>
+      <div class="ai-section"><h4>Possible Illnesses</h4><ul>${(data.possibleIllnesses||[]).map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul></div>
+      <div class="ai-section"><h4>Home Care</h4><ul>${(data.homeCare||[]).map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul></div>
+      <div class="ai-section"><h4>Doctor Visit Recommendation</h4><p>${escapeHtml(data.seeDoctor||'')}</p></div>
+      <div class="ai-section"><h4 class="warn">Red Flags</h4><ul>${(data.warningSigns||[]).map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul></div>
+      <div class="mini-disclaimer">Educational only — AI-generated, not a diagnosis.</div>`;
+}
+
+async function analyzeSymptoms(){
+  const checked = Array.from(document.querySelectorAll('#symptomGrid input:checked')).map(c=>c.value);
+  const extra = document.getElementById('symptomExtra').value.trim();
+  const resultEl = document.getElementById('symptomResult');
+  if(checked.length===0 && !extra){ resultEl.innerHTML = '<p style="color:var(--muted);font-size:13.5px;">Select at least one symptom.</p>'; return; }
+  resultEl.innerHTML = '<p><span class="loading-dots"><span>.</span><span>.</span><span>.</span></span> Analyzing...</p>';
+  const combinedText = checked.join(', ') + (extra? ' | Additional notes: '+extra : '');
+  if(detectEmergency(combinedText)){
+    resultEl.innerHTML = `<div class="error-note"><strong>⚠ This may be a medical emergency.</strong> Please seek immediate care (India: 112 / Ambulance 108).</div>`;
+    return;
+  }
+  try{
+    const raw = await callAI(
+      `You are a symptom analysis generator. Given a list of symptoms, respond ONLY with raw JSON (no markdown fences):
+      {"severity":"self-care|monitor|see-doctor|emergency","possibleIllnesses":["illness1 (likely)","illness2 (possible)"],"homeCare":["tip1","tip2"],"seeDoctor":"1-2 sentence recommendation","warningSigns":["red flag1","red flag2"]}
+      Err toward higher severity when uncertain. Never diagnose definitively — use words like "may be associated with".`,
+      [{role:'user', content: combinedText}]
+    );
+    const data = parseJSON(raw);
+    resultEl.innerHTML = renderSymptomResult(data);
+    saveHistory('symptom-checker', combinedText.slice(0,40), resultEl.innerHTML);
+  }catch(e){
+    const picked = pickFallback(FALLBACK_SYMPTOM, combinedText);
+    resultEl.innerHTML = renderSymptomResult(picked.data, FALLBACK_BANNER);
+    saveHistory('symptom-checker', combinedText.slice(0,40), resultEl.innerHTML);
+  }
+}
+
+/* ---------- Medicine Interaction Checker ---------- */
+async function checkInteractions(){
+  const meds = Array.from(document.querySelectorAll('.med-input'))
+    .map(i=>i.value.trim())
+    .filter(Boolean);
+  const resultEl = document.getElementById('interactionResult');
+  if(meds.length < 2){
+    resultEl.innerHTML = '<p style="color:var(--muted);font-size:13.5px;">Enter at least two medicines to check for interactions.</p>';
+    return;
+  }
+  if(detectEmergency(meds.join(', '))){
+    resultEl.innerHTML = `<div class="error-note"><strong>⚠ This may be a medical emergency.</strong> Please seek immediate care (India: 112 / Ambulance 108).</div>`;
+    return;
+  }
+  resultEl.innerHTML = '<p><span class="loading-dots"><span>.</span><span>.</span><span>.</span></span> Checking interactions...</p>';
+  try{
+    const raw = await callAI(
+      `You are a medicine interaction information generator for an educational app — NOT a pharmacist. Given a list of medicine/supplement names, respond ONLY with raw JSON (no markdown fences):
+      {"pairs":[{"combo":"MedA + MedB","risk":"low|moderate|high|unknown","note":"1-2 sentence plain-language explanation"}],"generalNote":"1-2 sentence overall summary","sources":["NIH","FDA"]}
+      Include every relevant pair among the given medicines (if 3 medicines are given, consider all pairwise combinations that matter). Err toward "unknown" or higher risk when uncertain rather than reassuring the user. Never confirm it's safe to combine specific medicines — always frame as general information to discuss with a pharmacist or doctor. If asked about controlled or recreational substances rather than legitimate medicines, politely decline and redirect to a pharmacist.`,
+      [{role:'user', content: `Medicines: ${meds.join(', ')}`}]
+    );
+    const data = parseJSON(raw);
+    const riskClass = {low:'sev-selfcare', moderate:'sev-monitor', high:'sev-doctor', unknown:'sev-monitor'};
+    const riskLabel = {low:'Low Risk', moderate:'Moderate Risk', high:'High Risk', unknown:'Unknown / Ask a Pharmacist'};
+    resultEl.innerHTML = `
+      <div class="ai-section"><p>${escapeHtml(data.generalNote||'')}</p></div>
+      ${(data.pairs||[]).map(p=>`
+        <div class="panel" style="margin-bottom:10px;">
+          <strong>${escapeHtml(p.combo)}</strong>
+          <div style="margin:8px 0;"><span class="severity-badge ${riskClass[p.risk]||'sev-monitor'}">${riskLabel[p.risk]||'Unknown'}</span></div>
+          <p style="font-size:13.5px;margin:0;">${escapeHtml(p.note||'')}</p>
+        </div>`).join('')}
+      ${renderSourceTags(data.sources)}
+      <div class="mini-disclaimer">Educational only — AI-generated, not a substitute for a pharmacist or doctor. Always confirm before combining medicines.</div>`;
+    saveHistory('med-interactions', meds.join(' + ').slice(0,40), resultEl.innerHTML);
+  }catch(e){
+    resultEl.innerHTML = '<div class="error-note">Something went wrong. Please try again.</div>';
+  }
+}
+
+/* ---------- Nutrition ---------- */
+async function getNutrition(){
+  const age = document.getElementById('nAge').value;
+  const gender = document.getElementById('nGender').value;
+  const height = document.getElementById('nHeight').value;
+  const weight = document.getElementById('nWeight').value;
+  const goal = document.getElementById('nGoal').value;
+  const resultEl = document.getElementById('nutritionResult');
+  if(!age || !height || !weight){ resultEl.innerHTML = '<p style="color:var(--muted);font-size:13.5px;">Please fill in age, height, and weight.</p>'; return; }
+  resultEl.innerHTML = '<p><span class="loading-dots"><span>.</span><span>.</span><span>.</span></span> Calculating...</p>';
+  try{
+    const raw = await callAI(
+      `You are a general nutrition guidance generator (not a dietitian giving medical nutrition therapy). Respond ONLY with raw JSON (no markdown fences):
+      {"calories":"estimated daily calorie range as a string","protein":"estimated daily protein range as a string","water":"recommended daily water intake as a string","foods":["food tip1","food tip2","food tip3"],"exercise":["exercise tip1","exercise tip2"]}
+      Keep all numbers as general population estimates, not medical prescriptions.`,
+      [{role:'user', content:`Age: ${age}, Gender: ${gender}, Height: ${height}cm, Weight: ${weight}kg, Goal: ${goal}`}]
+    );
+    const data = parseJSON(raw);
+    resultEl.innerHTML = `
+      <div class="form-grid" style="margin-bottom:10px;">
+        <div class="panel"><strong>Calories</strong><p>${escapeHtml(data.calories)}</p></div>
+        <div class="panel"><strong>Protein</strong><p>${escapeHtml(data.protein)}</p></div>
+      </div>
+      <div class="ai-section"><h4>Water Intake</h4><p>${escapeHtml(data.water)}</p></div>
+      <div class="ai-section"><h4>Healthy Foods</h4><ul>${(data.foods||[]).map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul></div>
+      <div class="ai-section"><h4>Exercise Tips</h4><ul>${(data.exercise||[]).map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul></div>
+      <div class="mini-disclaimer">General estimates only — consult a dietitian for a personalized plan.</div>`;
+  }catch(e){
+    resultEl.innerHTML = '<div class="error-note">Something went wrong. Please try again.</div>';
+  }
+}
+
+/* ---------- BMI ---------- */
+/* Pure BMI calculation, kept separate from the DOM-handling calcBMI() below
+   so test.html can load and unit test it without needing form elements. */
+function bmiCalculate(heightCm, weightKg){
+  const h = heightCm/100;
+  const bmiNum = weightKg/(h*h);
+  const bmi = bmiNum.toFixed(1);
+  let category;
+  if(bmiNum<18.5) category='Underweight';
+  else if(bmiNum<25) category='Healthy Weight';
+  else if(bmiNum<30) category='Overweight';
+  else category='Obese';
+  return {bmi, category};
+}
+function calcBMI(){
+  const h = parseFloat(document.getElementById('bmiHeight').value);
+  const w = parseFloat(document.getElementById('bmiWeight').value);
+  const resultEl = document.getElementById('bmiResult');
+  if(!h || !w){ resultEl.innerHTML = '<p style="color:var(--muted);font-size:13.5px;">Enter height and weight.</p>'; return; }
+  const {bmi, category:cat} = bmiCalculate(h, w);
+  let color;
+  if(cat==='Underweight' || cat==='Overweight') color='var(--amber)';
+  else if(cat==='Healthy Weight') color='var(--green)';
+  else color='var(--red)';
+  resultEl.innerHTML = `
+    <div class="bmi-result">
+      <div class="bmi-num">${bmi}</div>
+      <div class="bmi-cat" style="color:${color}">${cat}</div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:10px;">BMI is a general screening measure and doesn't account for muscle mass, age, or body composition. Discuss results with a healthcare provider.</p>
+    </div>`;
+}
+
+/* ---------- Risk Checker ---------- */
+async function getRiskOverview(){
+  const a = state.riskAnswers;
+  if(Object.keys(a).length < RISK_QUESTIONS.length){ alert('Please answer all questions.'); return; }
+  let score = 0;
+  if(a.smoke==='yes') score+=2;
+  if(a.exercise==='no') score+=1;
+  if(a.alcohol==='yes') score+=1;
+  if(a.family==='yes') score+=1;
+  if(a.bp==='yes') score+=2;
+  let level = 'Low Risk', color='var(--green)';
+  if(score>=5){level='High Risk'; color='var(--red)';}
+  else if(score>=2){level='Moderate Risk'; color='var(--amber)';}
+  const resultEl = document.getElementById('riskResult');
+  resultEl.innerHTML = `<div class="risk-gauge-wrap"><div class="risk-level" style="color:${color}">${level}</div><p>Generating personalized suggestions...</p></div>`;
+  try{
+    const raw = await callAI(
+      `You are a general health risk suggestion generator. Based on the user's lifestyle answers and an assigned risk level, respond ONLY with raw JSON (no markdown fences): {"suggestions":["tip1","tip2","tip3"]}`,
+      [{role:'user', content: `Risk level: ${level}. Answers: ${JSON.stringify(a)}`}]
+    );
+    const data = parseJSON(raw);
+    resultEl.innerHTML = `
+      <div class="risk-gauge-wrap"><div class="risk-level" style="color:${color}">${level}</div></div>
+      <div class="ai-section"><h4>Suggestions</h4><ul>${(data.suggestions||[]).map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul></div>
+      <div class="mini-disclaimer">A general lifestyle overview, not a clinical risk assessment.</div>`;
+  }catch(e){
+    resultEl.innerHTML = `<div class="risk-gauge-wrap"><div class="risk-level" style="color:${color}">${level}</div></div><div class="error-note">Couldn't load suggestions — please try again.</div>`;
+  }
+}
+
+/* ---------- Daily Tip / News ---------- */
+async function loadDailyTip(){
+  const box = document.getElementById('dailyTipBox');
+  box.innerHTML = '<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span>';
+  try{
+    const raw = await callAI(`Generate one short, random, genuinely useful daily health tip (1-2 sentences). Respond ONLY with raw JSON: {"tip":"..."}`, [{role:'user', content:'Give me a tip.'}]);
+    const data = parseJSON(raw);
+    box.innerHTML = `💡 ${escapeHtml(data.tip)}`;
+  }catch(e){ box.innerHTML = 'Could not load a tip right now.'; }
+}
+async function loadNewsDigest(){
+  const box = document.getElementById('newsBox');
+  box.innerHTML = '<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span>';
+  try{
+    const raw = await callAI(`Generate 3 short general health-awareness digest items (topics like seasonal illness awareness, general wellness reminders, public health observances) — NOT specific breaking news claims, since you cannot verify real-time events. Respond ONLY with raw JSON: {"items":[{"title":"...","body":"1-2 sentence general awareness note"},{"title":"...","body":"..."},{"title":"...","body":"..."}]}`, [{role:'user', content:'Generate the digest.'}]);
+    const data = parseJSON(raw);
+    box.innerHTML = (data.items||[]).map(it=>`<div class="news-card"><span class="news-tag">AI Digest</span><h4>${escapeHtml(it.title)}</h4><p>${escapeHtml(it.body)}</p></div>`).join('');
+  }catch(e){ box.innerHTML = 'Could not load digest right now.'; }
+}
+
+/* =========================== TOP CONTROLS =========================== */
+document.getElementById('darkToggle').addEventListener('click', ()=>{
+  state.theme = state.theme==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.getElementById('darkToggle').textContent = state.theme==='light'?'🌙':'☀️';
+  persistState();
+});
+document.getElementById('fontToggle').addEventListener('click', ()=>{
+  const scales = [1, 1.12, 1.25];
+  let idx = scales.indexOf(state.fontScale);
+  idx = (idx+1) % scales.length;
+  state.fontScale = scales[idx];
+  document.documentElement.style.setProperty('--font-scale', state.fontScale);
+  persistState();
+});
+document.getElementById('langSelect').addEventListener('change', (e)=>{
+  state.lang = e.target.value;
+  persistState();
+  render();
+});
+document.getElementById('hamburgerBtn').addEventListener('click', ()=>{
+  document.getElementById('navLinks').classList.add('drawer-open');
+  document.getElementById('navOverlay').classList.add('show');
+});
+document.getElementById('navOverlay').addEventListener('click', ()=>{
+  closeMobileDrawer();
+  closeLoginModal();
+});
+function closeMobileDrawer(){
+  document.getElementById('navLinks').classList.remove('drawer-open');
+  document.getElementById('navOverlay').classList.remove('show');
+}
+
+/* ---------- Login modal (demo-only, local persistence) ---------- */
+function updateLoginButton(){
+  const btn = document.getElementById('loginBtn');
+  btn.textContent = state.loggedIn ? (state.profile.name || 'Account') : t('login');
+}
+function openLoginModal(){
+  document.getElementById('loginNameInput').value = state.profile.name || '';
+  document.getElementById('loginModal').classList.add('show');
+  document.getElementById('loginNameInput').focus();
+}
+function closeLoginModal(){
+  document.getElementById('loginModal').classList.remove('show');
+}
+document.getElementById('loginBtn').addEventListener('click', ()=>{
+  if(state.loggedIn){
+    state.loggedIn = false;
+    updateLoginButton();
+    persistState();
+    return;
+  }
+  openLoginModal();
+});
+document.getElementById('loginCancelBtn').addEventListener('click', closeLoginModal);
+document.getElementById('loginConfirmBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('loginNameInput').value.trim();
+  if(!name) return;
+  state.loggedIn = true;
+  state.profile.name = name;
+  updateLoginButton();
+  persistState();
+  closeLoginModal();
+});
+document.getElementById('loginNameInput').addEventListener('keydown', e=>{
+  if(e.key==='Enter'){ e.preventDefault(); document.getElementById('loginConfirmBtn').click(); }
+});
+document.getElementById('loginModal').addEventListener('click', e=>{
+  if(e.target.id==='loginModal') closeLoginModal();
+});
+document.getElementById('navLinks').addEventListener('click', e=>{
+  if(e.target.tagName==='A') closeMobileDrawer();
+});
+
+/* ---------- Restore persisted UI state on load ---------- */
+function initFromState(){
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.getElementById('darkToggle').textContent = state.theme==='light'?'🌙':'☀️';
+  document.documentElement.style.setProperty('--font-scale', state.fontScale);
+  document.getElementById('langSelect').value = state.lang;
+  updateLoginButton();
+}
+initFromState();
+render();
+</script>
+</body>
+</html>
